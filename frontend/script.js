@@ -16,10 +16,13 @@ let currentField = null;
  */
 async function assistIA(fieldId) {
     const fieldElement = document.getElementById(fieldId);
+    if (!fieldElement) return;
+
     const content = fieldElement.value.trim();
 
-    if (!content) {
-        alert('Por favor, preencha o campo antes de solicitar a assistência da IA.');
+    // Segurança: Prevenção de chamadas vazias ou apenas espaços
+    if (!content || content.length < 5) {
+        alert('Por favor, descreva o conteúdo com pelo menos 5 caracteres antes de solicitar a assistência da IA.');
         return;
     }
 
