@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Não Conformidade - Assistente IA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cadastro de Não Conformidade</h1>
+        </header>
+
+        <main>
+            <form id="ncForm">
+                <section class="form-group">
+                    <label for="desvio">1. Desvio Identificado</label>
+                    <textarea id="desvio" name="desvio" placeholder="Descreva o problema ou não conformidade observada..."></textarea>
+                    <button type="button" class="btn-ia" onclick="assistIA('desvio')">
+                        <i class="icon-ia"></i> Melhorar descrição com IA
+                    </button>
+                </section>
+
+                <section class="form-group">
+                    <label for="data_ocorrencia">2. Data da Ocorrência</label>
+                    <input type="date" id="data_ocorrencia" name="data_ocorrencia">
+                </section>
+
+                <section class="form-group">
+                    <label for="acao_imediata">3. Ação Imediata</label>
+                    <textarea id="acao_imediata" name="acao_imediata" placeholder="Ações executadas imediatamente para conter o impacto..."></textarea>
+                    <button type="button" class="btn-ia" onclick="assistIA('acao_imediata')">
+                        <i class="icon-ia"></i> Melhorar ação imediata
+                    </button>
+                </section>
+
+                <section class="form-group">
+                    <label for="analise_causa">4. Análise de Causa</label>
+                    <textarea id="analise_causa" name="analise_causa" placeholder="Identificação da causa raiz do problema..."></textarea>
+                    <button type="button" class="btn-ia" onclick="assistIA('analise_causa')">
+                        <i class="icon-ia"></i> Auxiliar análise
+                    </button>
+                </section>
+
+                <section class="form-group">
+                    <label for="acoes_corretivas">5. Ações Corretivas</label>
+                    <textarea id="acoes_corretivas" name="acoes_corretivas" placeholder="Ações que evitarão a recorrência do problema..."></textarea>
+                    <button type="button" class="btn-ia" onclick="assistIA('acoes_corretivas')">
+                        <i class="icon-ia"></i> Melhorar ações corretivas
+                    </button>
+                </section>
+
+                <footer class="form-actions">
+                    <button type="button" id="btnLimpar" class="btn-secondary">Limpar</button>
+                    <button type="button" id="btnGerarSugestoes" class="btn-secondary">Gerar Sugestões</button>
+                    <button type="submit" id="btnSalvar" class="btn-primary">Salvar (simulado)</button>
+                </footer>
+            </form>
+        </main>
+    </div>
+
+    <!-- Modal para Sugestões da IA -->
+    <div id="modalIA" class="modal">
+        <div class="modal-content">
+            <h3>Sugestão da IA</h3>
+            <div class="comparison">
+                <div class="original-box">
+                    <h4>Original:</h4>
+                    <p id="textOriginal"></p>
+                </div>
+                <div class="suggestion-box">
+                    <h4>Sugestão:</h4>
+                    <textarea id="textSuggestion" readonly></textarea>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="btnSubstituir" class="btn-success">Substituir</button>
+                <button type="button" id="btnCopiar" class="btn-info">Copiar</button>
+                <button type="button" id="btnIgnorar" class="btn-danger">Ignorar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback de Carregamento -->
+    <div id="loading" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Consultando IA...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
